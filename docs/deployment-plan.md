@@ -639,8 +639,9 @@ edit code → make check (and npm run build in web/) → git commit → git push
 - [ ] Secret scanning + push protection (repo Settings → Advanced Security)
 
 **Phases 5–7: Deploy**
-- [ ] Railway: service from repo, domain, Variables, `/health` ok
-- [ ] Vercel (or Render): root `web`, `VITE_API_URL`, deployed
-- [ ] Railway `CORS_ORIGINS` = frontend URL
-- [ ] Provider monthly spend cap + alerts set
-- [ ] Smoke test (§9) passes
+- [x] Railway: service from repo, domain, Variables, `/health` ok
+- [x] Vercel: root `web`, `VITE_API_URL`, deployed (production domain `zomato-recommender-delta.vercel.app`)
+- [x] Railway `CORS_ORIGINS` = frontend production URL (deployment-specific `*-<hash>-*.vercel.app` URLs are not allowed)
+- [ ] Provider monthly spend cap + alerts set (Groq console)
+- [x] Smoke test, automated parts: `/health`, CORS, 422 suggestions, cache, rate limit (11th → 429, fake `X-Real-IP` can't dodge it), no key in the JS bundle
+- [x] Smoke test, browser parts: dropdowns fill, AI search, suggestion buttons
