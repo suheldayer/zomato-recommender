@@ -71,6 +71,10 @@ class Settings(BaseSettings):
     # entry, the one the proxy added. Leave off when the API is reached directly: then
     # the header is client-written and anyone could dodge the limit with it.
     trust_forwarded_for: bool = False
+    # With trust_forwarded_for on: a header the proxy sets to the client's address, read
+    # before X-Forwarded-For (Railway: "X-Real-IP"; its X-Forwarded-For ends with an
+    # internal hop that changes per request). Only name a header the proxy overwrites.
+    client_ip_header: str = ""
 
     # Logging: "json" (one JSON object per line) or "text" for local reading
     log_format: Literal["json", "text"] = "json"

@@ -48,15 +48,20 @@ def get_service(request: Request) -> RecommendationService:
 ServiceDep = Annotated[RecommendationService, Depends(get_service)]
 
 
-def client_key(trust_forwarded_for: bool):
+def client_key(trust_forwarded_for: bool, client_ip_header: str = ""):
     """The rate-limit key: the client's IP address (deployment-plan.md §8.3).
 
-    Behind one proxy, the last X-Forwarded-For entry is the address the proxy saw; the
-    entries before it are whatever the client sent, so they're never used.
+    Behind a proxy, a header the proxy sets itself (`client_ip_header`, e.g. Railway's
+    X-Real-IP) wins. Otherwise the last X-Forwarded-For entry is the address the proxy
+    saw; the entries before it are whatever the client sent, so they're never used.
     """
 
     def key(request: Request) -> str:
         if trust_forwarded_for:
+            if client_ip_header:
+                direct = request.headers.get(client_ip_header, "").strip()
+                if direct:
+                    return direct
             forwarded = request.headers.get("x-forwarded-for", "")
             last = forwarded.rsplit(",", 1)[-1].strip()
             if last:
@@ -151,7 +156,7 @@ def create_app(
     # Per-client rate limit on /recommendations. One limiter per app, counted in memory:
     # a restart resets it, and each replica counts on its own.
     limiter = Limiter(
-        key_func=client_key(settings.trust_forwarded_for),
+        key_func=client_key(settings.trust_forwarded_for, settings.client_ip_header),
         enabled=bool(settings.rate_limit),
         headers_enabled=True,  # X-RateLimit-* on answers, Retry-After on 429s
         storage_uri="memory://",

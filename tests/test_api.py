@@ -249,6 +249,33 @@ def test_rate_limit_is_per_client_behind_a_proxy(make_client):
         assert post("9.9.9.9, 1.1.1.1").status_code == 429
 
 
+def test_client_ip_header_wins_behind_a_proxy(make_client):
+    # Railway: X-Real-IP is the client; X-Forwarded-For ends with a changing internal hop
+    with make_client(
+        rate_limit="1/minute", trust_forwarded_for=True, client_ip_header="X-Real-IP"
+    ) as c:
+
+        def post(real_ip, hop):
+            headers = {"X-Real-IP": real_ip, "X-Forwarded-For": f"{real_ip}, {hop}"}
+            return c.post("/recommendations", json=BODY, headers=headers)
+
+        assert post("1.1.1.1", "10.0.0.1").status_code == 200
+        assert post("1.1.1.1", "10.0.0.2").status_code == 429  # new hop, same client
+        assert post("2.2.2.2", "10.0.0.1").status_code == 200  # another client
+        # Header missing: falls back to the last X-Forwarded-For entry
+        no_header = {"X-Forwarded-For": "3.3.3.3"}
+        assert c.post("/recommendations", json=BODY, headers=no_header).status_code == 200
+        assert c.post("/recommendations", json=BODY, headers=no_header).status_code == 429
+
+
+def test_client_ip_header_ignored_unless_trusted(make_client):
+    with make_client(rate_limit="1/minute", client_ip_header="X-Real-IP") as c:
+        assert c.post("/recommendations", json=BODY,
+                      headers={"X-Real-IP": "1.1.1.1"}).status_code == 200  # fmt: skip
+        assert c.post("/recommendations", json=BODY,
+                      headers={"X-Real-IP": "2.2.2.2"}).status_code == 429  # fmt: skip
+
+
 def test_forwarded_for_ignored_unless_trusted(make_client):
     with make_client(rate_limit="1/minute") as c:
         assert c.post("/recommendations", json=BODY,

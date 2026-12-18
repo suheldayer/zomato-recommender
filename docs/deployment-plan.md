@@ -128,7 +128,7 @@ See [Dockerfile](../Dockerfile). It:
 2. copies `recommender/`, `api/` and `data/processed/`, and runs them from `/app` (`PYTHONPATH=/app`, not installed as a package);
 3. **loads the dataset during the build**, so missing or mismatched data fails the build instead of a deploy;
 4. runs as a non-root user;
-5. sets `TRUST_FORWARDED_FOR=true`, so the per-IP rate limit reads the client address Railway's proxy appends to `X-Forwarded-For` (§8.3);
+5. sets `TRUST_FORWARDED_FOR=true` and `CLIENT_IP_HEADER=X-Real-IP`, so the per-IP rate limit reads the client address Railway's proxy sets (§8.3);
 6. starts `uvicorn api.main:app` on `$PORT` (Railway sets it; default 8000).
 
 The image contains no Streamlit, datasets, pytest, tests, docs or `.env`.
@@ -360,9 +360,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: "20", cache: npm, cache-dependency-path: web/package-lock.json }
+        with: { node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json }
       - run: npm ci
-      - run: npm run build
+      - run: npm run check   # lint, tests, build
 ```
 
 Tests make no network or LLM calls (see the [Makefile](../Makefile) `test` target), so CI is free and needs no secrets.
@@ -492,7 +492,8 @@ Render static sites are free and don't sleep. (Only Render's *web services* slee
 | Setting | Default | Meaning |
 |---|---|---|
 | `RATE_LIMIT` | `10/minute;100/day` | Limits per client, `;`-separated, in [`limits` syntax](https://limits.readthedocs.io/en/stable/quickstart.html#rate-limit-string-notation) (`5/second`, `20/hour`...). Empty = off. An invalid value stops the API at startup. |
-| `TRUST_FORWARDED_FOR` | `false` (image: `true`) | Take the client IP from the **last** `X-Forwarded-For` entry. |
+| `TRUST_FORWARDED_FOR` | `false` (image: `true`) | Trust proxy headers for the client IP. |
+| `CLIENT_IP_HEADER` | empty (image: `X-Real-IP`) | With the above on: read the client IP from this header first; if it's missing, use the **last** `X-Forwarded-For` entry. |
 
 Where it lives:
 
@@ -506,13 +507,16 @@ Behavior:
 - Every call counts, including cache hits and unknown-location 422s. Requests rejected by body validation (malformed JSON, missing fields) don't.
 - Counters are in memory: a restart resets them, and each replica counts on its own (keep 1 replica).
 
-**Getting the real client IP.** Behind Railway every request arrives from the proxy, so the limiter must use `X-Forwarded-For`. That header is a list: the client can write any entries it likes, and the proxy **appends** the address it actually saw. So only the **last** entry can be trusted. (uvicorn's `--proxy-headers --forwarded-allow-ips='*'` takes the *first* entry, which anyone could fake to escape the limit. That's why the Dockerfile doesn't use those flags.)
+**Getting the real client IP.** Behind Railway every request arrives from the proxy, so the limiter must use a header the proxy writes.
 
-- The Dockerfile sets `TRUST_FORWARDED_FOR=true` because the image runs behind Railway's proxy.
-- Locally, and anywhere the API is reached directly, leave it `false`: then the header is entirely client-written and is ignored.
-- If you ever add a second proxy in front (e.g. Cloudflare → Railway), the last entry becomes that proxy's address and the limit would apply to everyone at once; the key function would need to read the right hop.
+- `X-Forwarded-For` is a list: the client can write any entries it likes, and each proxy **appends** the address it saw. On a single proxy the last entry is the client. **On Railway it isn't:** a live test showed the last entry is an internal hop that changes per request, so every request got a fresh counter and the limit never triggered.
+- Railway's proxy also sets **`X-Real-IP`** to the client address. The image sets `CLIENT_IP_HEADER=X-Real-IP`, so that header is used, with the last `X-Forwarded-For` entry as the fallback.
+- uvicorn's `--proxy-headers --forwarded-allow-ips='*'` takes the *first* `X-Forwarded-For` entry, which anyone could fake, so the Dockerfile doesn't use those flags.
+- Locally, and anywhere the API is reached directly, leave `TRUST_FORWARDED_FOR=false`: then all these headers are client-written and are ignored.
+- Only name a header in `CLIENT_IP_HEADER` that the proxy **overwrites**. Verify after each deploy (§9): 11 quick searches must give a 429, also when each request sends a different made-up `X-Real-IP`.
+- If you ever add a second proxy in front (e.g. Cloudflare → Railway), re-check which header carries the real client address.
 
-Tests: [tests/test_api.py](../tests/test_api.py) covers the 429 and `Retry-After`, the default 10/minute, turning the limit off, separate clients, spoofed entries, and the CORS header. [tests/test_config.py](../tests/test_config.py) covers `RATE_LIMIT` validation.
+Tests: [tests/test_api.py](../tests/test_api.py) covers the 429 and `Retry-After`, the default 10/minute, turning the limit off, separate clients, spoofed entries, `CLIENT_IP_HEADER` with its fallback, and the CORS header. [tests/test_config.py](../tests/test_config.py) covers `RATE_LIMIT` validation.
 
 Suggested starting values: `10/minute;100/day` per IP. Tighten them if you see abuse in the logs.
 
@@ -630,8 +634,9 @@ edit code → make check (and npm run build in web/) → git commit → git push
 - [ ] Click-through in a browser with a real LLM answer (not run here: it costs LLM calls)
 
 **Phase 4: GitHub**
-- [ ] Safety checklist (§5.1); first commit; repo created; pushed
-- [ ] Secret scanning + push protection; CI workflow
+- [x] Safety checklist (§5.1); first commit; repo created (SHA-1, the default); pushed
+- [x] CI workflow (`.github/workflows/ci.yml`): backend and frontend jobs green
+- [ ] Secret scanning + push protection (repo Settings → Advanced Security)
 
 **Phases 5–7: Deploy**
 - [ ] Railway: service from repo, domain, Variables, `/health` ok

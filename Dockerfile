@@ -29,9 +29,12 @@ USER appuser
 
 EXPOSE 8000
 
-# This image runs behind a platform proxy (Railway), which appends the caller's address to
-# X-Forwarded-For; the rate limit keys on that last entry. Set TRUST_FORWARDED_FOR=false if
-# the container is ever reached directly, or clients could fake their address.
-ENV TRUST_FORWARDED_FOR=true
+# This image runs behind Railway's proxy. The rate limit keys on the client address the
+# proxy puts in X-Real-IP (Railway's X-Forwarded-For ends with an internal hop that changes
+# per request), falling back to the last X-Forwarded-For entry. Set
+# TRUST_FORWARDED_FOR=false if the container is ever reached directly, or clients could
+# fake their address.
+ENV TRUST_FORWARDED_FOR=true \
+    CLIENT_IP_HEADER=X-Real-IP
 
 CMD ["sh", "-c", "exec uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
