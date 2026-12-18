@@ -1,0 +1,328 @@
+{
+ "case_id": "common-indiranagar-italian",
+ "run": 1,
+ "split": "dev",
+ "tags": [
+  "common"
+ ],
+ "prefs": {
+  "location": "Indiranagar",
+  "budget": "medium",
+  "cuisines": [
+   "Italian"
+  ],
+  "min_rating": 4.0,
+  "additional_preferences": "",
+  "online_order": null,
+  "book_table": null,
+  "top_k": 3
+ },
+ "top_k": 3,
+ "candidates": [
+  {
+   "restaurant_id": "r_808cdc98",
+   "name": "Toit",
+   "cuisines": [
+    "Italian",
+    "American",
+    "Pizza"
+   ],
+   "rating": 4.7,
+   "votes": 14956,
+   "cost_for_two": 1500,
+   "is_new": false,
+   "location": "Indiranagar",
+   "budget_band": "medium",
+   "rest_types": [
+    "Microbrewery"
+   ],
+   "online_order": false,
+   "book_table": false,
+   "listing_types": [
+    "Dine-out",
+    "Drinks & nightlife"
+   ],
+   "dish_liked": [
+    "Beer",
+    "Pesto Pizza",
+    "Nachos",
+    "Cocktails",
+    "Beef Lasagna",
+    "Mai Thai",
+    "Tacos"
+   ],
+   "review_snippets": [
+    "The crowd keeps flowing in and out at Toit. It's always packed and might have to wait to get a table. The ambience at Toit is very classy, with dim lighting it just sets the mood right. We tried…"
+   ],
+   "matched_exactly": true
+  },
+  {
+   "restaurant_id": "r_68723a18",
+   "name": "The Pizza Bakery",
+   "cuisines": [
+    "Italian",
+    "Pizza",
+    "Beverages"
+   ],
+   "rating": 4.8,
+   "votes": 1785,
+   "cost_for_two": 1200,
+   "is_new": false,
+   "location": "Indiranagar",
+   "budget_band": "medium",
+   "rest_types": [
+    "Casual Dining"
+   ],
+   "online_order": true,
+   "book_table": true,
+   "listing_types": [
+    "Delivery",
+    "Desserts",
+    "Dine-out"
+   ],
+   "dish_liked": [
+    "Pizza",
+    "Garlic Bread",
+    "Beer",
+    "Tiramisu",
+    "Vanilla Ice Cream",
+    "Ravioli",
+    "Salads"
+   ],
+   "review_snippets": [
+    "A by chance visit to this place turned out to be super. A nice cute place on 12th Main Indiranagar. Side entrance and up the staircase to a very warm & welcoming staff. Very efficient and prompt…"
+   ],
+   "matched_exactly": true
+  },
+  {
+   "restaurant_id": "r_09144cec",
+   "name": "Chianti",
+   "cuisines": [
+    "Italian"
+   ],
+   "rating": 4.6,
+   "votes": 4453,
+   "cost_for_two": 1500,
+   "is_new": false,
+   "location": "Indiranagar",
+   "budget_band": "medium",
+   "rest_types": [
+    "Casual Dining"
+   ],
+   "online_order": false,
+   "book_table": true,
+   "listing_types": [
+    "Dine-out"
+   ],
+   "dish_liked": [
+    "Pasta",
+    "Pizza",
+    "Salads",
+    "Tiramisu",
+    "Wine",
+    "Sangria",
+    "Bruschettas"
+   ],
+   "review_snippets": [
+    "Fresh feeling once you get in. Good decor. Nice music which suites the ambience really well. Went here for a Friday lunch. Chianti Bruschetta was offered complimentary to all the diners. This was to…"
+   ],
+   "matched_exactly": true
+  },
+  {
+   "restaurant_id": "r_275b053a",
+   "name": "Pasta Street",
+   "cuisines": [
+    "Italian",
+    "Pizza",
+    "Salad"
+   ],
+   "rating": 4.5,
+   "votes": 1673,
+   "cost_for_two": 1300,
+   "is_new": false,
+   "location": "Indiranagar",
+   "budget_band": "medium",
+   "rest_types": [
+    "Casual Dining"
+   ],
+   "online_order": true,
+   "book_table": true,
+   "listing_types": [
+    "Buffet",
+    "Delivery",
+    "Dine-out"
+   ],
+   "dish_liked": [
+    "Pasta",
+    "Pizza",
+    "Garlic Bread",
+    "Ravioli",
+    "Orange Mojito",
+    "Chicken Calzone",
+    "Mocktails"
+   ],
+   "review_snippets": [
+    "Nice Ambience located in the heart of Indiranagar 100, ft Rd. Good fish and chicken wings. Nice mocktails.service was also pretty decent. Nice place for team lunches etc."
+   ],
+   "matched_exactly": true
+  }
+ ],
+ "filters": {
+  "locations": [
+   "Indiranagar"
+  ],
+  "budgets": [
+   "medium"
+  ],
+  "cuisines": [
+   "Italian"
+  ],
+  "min_rating": 4.0,
+  "online_order": null,
+  "book_table": null,
+  "rest_types": [],
+  "listing_types": []
+ },
+ "exact_filters": {
+  "locations": [
+   "Indiranagar"
+  ],
+  "budgets": [
+   "medium"
+  ],
+  "cuisines": [
+   "Italian"
+  ],
+  "min_rating": 4.0,
+  "online_order": null,
+  "book_table": null,
+  "rest_types": [],
+  "listing_types": []
+ },
+ "keyword_filters": {
+  "online_order": null,
+  "book_table": null,
+  "rest_types": [],
+  "listing_types": []
+ },
+ "llm_called": true,
+ "llm_error": null,
+ "raw": {
+  "picks": [
+   {
+    "restaurant_id": "r_808cdc98",
+    "rank": 1,
+    "explanation": "Toit is rated 4.7 from 14,956 votes and serves Italian, at ₹1,500 for two, within your medium budget.",
+    "preference_match": [
+     "Italian"
+    ]
+   },
+   {
+    "restaurant_id": "r_68723a18",
+    "rank": 2,
+    "explanation": "The Pizza Bakery is rated 4.8 from 1,785 votes and serves Italian, at ₹1,200 for two, within your medium budget.",
+    "preference_match": [
+     "Italian"
+    ]
+   },
+   {
+    "restaurant_id": "r_09144cec",
+    "rank": 3,
+    "explanation": "Chianti is rated 4.6 from 4,453 votes and serves Italian, at ₹1,500 for two, within your medium budget.",
+    "preference_match": [
+     "Italian"
+    ]
+   }
+  ],
+  "summary": "Toit leads on rating and popularity."
+ },
+ "response": {
+  "recommendations": [
+   {
+    "rank": 1,
+    "restaurant_id": "r_808cdc98",
+    "name": "Toit",
+    "cuisines": [
+     "Italian",
+     "American",
+     "Pizza"
+    ],
+    "rating": 4.7,
+    "is_new": false,
+    "votes": 14956,
+    "cost_for_two": 1500,
+    "location": "Indiranagar",
+    "rest_type": "Microbrewery",
+    "url": "https://www.zomato.com/bangalore/toit-indiranagar",
+    "explanation": "Toit is rated 4.7 from 14,956 votes and serves Italian, at ₹1,500 for two, within your medium budget.",
+    "ai_generated": true,
+    "preference_match": [
+     "Italian"
+    ]
+   },
+   {
+    "rank": 2,
+    "restaurant_id": "r_68723a18",
+    "name": "The Pizza Bakery",
+    "cuisines": [
+     "Italian",
+     "Pizza",
+     "Beverages"
+    ],
+    "rating": 4.8,
+    "is_new": false,
+    "votes": 1785,
+    "cost_for_two": 1200,
+    "location": "Indiranagar",
+    "rest_type": "Casual Dining",
+    "url": "https://www.zomato.com/bangalore/the-pizza-bakery-1-indiranagar",
+    "explanation": "The Pizza Bakery is rated 4.8 from 1,785 votes and serves Italian, at ₹1,200 for two, within your medium budget.",
+    "ai_generated": true,
+    "preference_match": [
+     "Italian"
+    ]
+   },
+   {
+    "rank": 3,
+    "restaurant_id": "r_09144cec",
+    "name": "Chianti",
+    "cuisines": [
+     "Italian"
+    ],
+    "rating": 4.6,
+    "is_new": false,
+    "votes": 4453,
+    "cost_for_two": 1500,
+    "location": "Indiranagar",
+    "rest_type": "Casual Dining",
+    "url": "https://www.zomato.com/bangalore/chianti-2-indiranagar",
+    "explanation": "Chianti is rated 4.6 from 4,453 votes and serves Italian, at ₹1,500 for two, within your medium budget.",
+    "ai_generated": true,
+    "preference_match": [
+     "Italian"
+    ]
+   }
+  ],
+  "summary": "Toit leads on rating and popularity.",
+  "relaxations": [],
+  "message": null,
+  "candidate_count": 4,
+  "model": "claude-opus-5-5",
+  "fallback_reason": null,
+  "prompt_version": "v1",
+  "cached": false
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "input_tokens": 6100,
+  "output_tokens": 1400,
+  "latency_s": 6.2,
+  "fallback_used": false,
+  "request_id": "req_fixture"
+ },
+ "latency_s": 0.0,
+ "budget_thresholds": [
+  500,
+  1500
+ ]
+}

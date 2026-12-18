@@ -1,0 +1,2 @@
+# Byte-exact: metadata.json stores the Parquet file's hash (edge-case.md DATA-55)
+*.parquet binary

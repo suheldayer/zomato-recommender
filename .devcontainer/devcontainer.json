@@ -1,0 +1,45 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/python
+{
+	"name": "Python 3",
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"image": "mcr.microsoft.com/devcontainers/python:3-3.11-bookworm",
+	"remoteEnv": {
+		"SSH_AUTH_SOCK": ""
+	},
+
+	// Persist AI agent data (login, chat history, memory) across rebuilds.
+	// Bind mounts: only these host folders are visible to the container.
+	// Set AGENT_DATA_DIR on your machine (e.g. in ~/.zshrc) to choose where they live;
+	// without it they go to /tmp/devcontainer-agent-data, which a reboot may clear.
+	"initializeCommand": "mkdir -p '${localEnv:AGENT_DATA_DIR:/tmp/devcontainer-agent-data}/claude' '${localEnv:AGENT_DATA_DIR:/tmp/devcontainer-agent-data}/gemini'",
+	"mounts": [
+		"source=${localEnv:AGENT_DATA_DIR:/tmp/devcontainer-agent-data}/claude,target=/home/vscode/.claude,type=bind",
+		"source=${localEnv:AGENT_DATA_DIR:/tmp/devcontainer-agent-data}/gemini,target=/home/vscode/.gemini,type=bind"
+	],
+	// Make Claude Code keep ALL its data (including .claude.json) in that folder.
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+	},
+	"postAttachCommand": "find /tmp -maxdepth 1 -type s -name 'vscode-ssh-auth-*.sock' -delete",
+	
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "24"
+		}
+	},	
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [8000, 8501, 5173],
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"postCreateCommand": "pip3 install --user -e '.[dev]'",
+
+	// Configure tool-specific properties.
+	// "customizations": {},
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+}

@@ -1,0 +1,20 @@
+# Keep secrets and anything the API doesn't run out of the image
+.env
+.env.*
+!.env.example
+.git
+.github
+.devcontainer
+.venv
+venv
+data/raw
+web
+ui
+tests
+docs
+scripts
+**/__pycache__
+**/*.py[cod]
+*.egg-info
+.pytest_cache
+.ruff_cache

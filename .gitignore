@@ -1,0 +1,33 @@
+# Data: the raw download cache stays local. data/processed/ is committed, so deploys
+# need no download or ingest step (commit restaurants.parquet and metadata.json together).
+data/raw/*
+!data/raw/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Eval output
+tests/eval/results/
+
+# Frontend (web/.gitignore covers these too; repeated here so the root rules are complete)
+web/node_modules/
+web/dist/
+web/.env.local
+web/.env*.local
+
+# OS and editor clutter
+.DS_Store
